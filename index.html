@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feliz Navidad ✨</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Nieve animada de fondo (se conserva igual) -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- Control de música (se conserva igual) -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Activar o silenciar la música navideña" aria-pressed="false">
+    <span class="music-icon" aria-hidden="true">♪</span>
+    <span class="music-label">Música</span>
+  </button>
+
+  <!-- Velo de transición -->
+  <div id="transition-veil" class="transition-veil" aria-hidden="true">
+    <div class="veil-sparkles"></div>
+  </div>
+
+  <main>
+    <!-- ============================================================
+         PANTALLA 1: PORTADA ROSA — TÍTULO + BOTÓN
+         ============================================================ -->
+    <section id="inicio" class="page page--active" aria-label="Portada de Navidad">
+      <div class="bg-art bg-art--intro" aria-hidden="true"></div>
+      <div class="bg-wash" aria-hidden="true"></div>
+      <div class="inicio-content">
+        <p class="inicio-kicker">✦ Una sorpresa te espera ✦</p>
+        <h1 class="inicio-title">Feliz Navidad</h1>
+        <div class="title-underline" aria-hidden="true"><span>✧</span></div>
+        <button id="start-btn" class="btn-primary" type="button">
+          <span class="btn-glow" aria-hidden="true"></span>
+          <span>Presione aquí</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PANTALLA 2: ÁRBOL (ENCENDER / APAGAR) + 3 REGALOS
+         ============================================================ -->
+    <section id="arbol" class="page" aria-label="Árbol de Navidad">
+      <div class="bg-art bg-art--tree" aria-hidden="true"></div>
+      <div class="tree-wash" aria-hidden="true"></div>
+      <div id="tree-glow" class="tree-glow" aria-hidden="true"></div>
+      <div id="tree-lights" class="tree-lights" aria-hidden="true"></div>
+
+      <header class="arbol-header">
+        <button id="back-home" class="btn-ghost" type="button" aria-label="Volver a la portada">← volver</button>
+        <div class="arbol-heading">
+          <h2>¡Bienvenido a la Navidad!</h2>
+          <p id="arbol-hint">Arrastra el enchufe al tomacorriente para encender el árbol</p>
+        </div>
+      </header>
+
+      <div id="tree-stage" class="tree-stage">
+        <svg id="cable-layer" class="cable-layer" aria-hidden="true">
+          <path id="cable-shadow" d="" />
+          <path id="cable" d="" />
+        </svg>
+
+        <!-- Tomacorriente: al hacer clic enciende / apaga el árbol -->
+        <div id="socket" class="socket" role="button" tabindex="0" aria-label="Tomacorriente: conecta el enchufe y toca para encender o apagar el árbol">
+          <div class="socket-plate">
+            <div class="socket-screw socket-screw--top"></div>
+            <div class="socket-face">
+              <div class="socket-hole"></div>
+              <div class="socket-hole"></div>
+            </div>
+            <div class="socket-screw socket-screw--bottom"></div>
+            <span class="socket-indicator"></span>
+          </div>
+          <span class="socket-label">Tomacorriente</span>
+          <span id="socket-action" class="socket-action">encender / apagar</span>
+        </div>
+
+        <!-- Enchufe arrastrable (también se puede desenchufar) -->
+        <button id="plug" class="plug" type="button" aria-label="Enchufe del árbol: arrástralo al tomacorriente">
+          <span class="plug-body">
+            <span class="plug-prongs" aria-hidden="true"><i></i><i></i></span>
+            <span class="plug-grip" aria-hidden="true"></span>
+          </span>
+          <span class="plug-tip">¡Enchúfame!</span>
+        </button>
+
+        <!-- Regalos al pie del árbol -->
+        <div id="gifts" class="gifts gifts--locked" aria-label="Regalos de Navidad">
+          <button class="gift gift--1" type="button" data-gift="1" disabled aria-label="Abrir regalo 1: rompecabezas">
+            <span class="gift-box">
+              <span class="gift-lid"></span>
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </span>
+            <span class="gift-label">Rompecabezas</span>
+          </button>
+          <button class="gift gift--2" type="button" data-gift="2" disabled aria-label="Abrir regalo 2: muérdago y gatitos">
+            <span class="gift-box">
+              <span class="gift-lid"></span>
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </span>
+            <span class="gift-label">Muérdago</span>
+          </button>
+          <button class="gift gift--3" type="button" data-gift="3" disabled aria-label="Abrir regalo 3: carta">
+            <span class="gift-box">
+              <span class="gift-lid"></span>
+              <span class="gift-ribbon-v"></span>
+              <span class="gift-ribbon-h"></span>
+              <span class="gift-bow"></span>
+            </span>
+            <span class="gift-label">Una carta</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         REGALO 1: ROMPECABEZAS INTERACTIVO CON NUESTRA FOTO
+         ============================================================ -->
+    <section id="regalo-1" class="page page--gift" aria-label="Regalo 1: rompecabezas">
+      <div class="gift-card gift-card--wide">
+        <button class="btn-back" type="button" data-back>← volver al árbol</button>
+        <p class="gift-page-kicker">Primer obsequio</p>
+        <h2>Armemos nuestro recuerdo 💗</h2>
+        <p class="gift-sub">Arrastra las piezas para formar la foto. Las correctas se quedan fijas.</p>
+
+        <div class="puzzle-wrap">
+          <div id="puzzle-board" class="puzzle-board" aria-label="Rompecabezas de nuestra foto"></div>
+          <div id="puzzle-success" class="puzzle-success" hidden>
+            <div class="puzzle-success-icon">💖</div>
+            <p>¡Lo armaste completo!</p>
+            <button class="btn-back" type="button" data-back>← Volver al árbol</button>
+          </div>
+        </div>
+
+        <div class="puzzle-controls">
+          <span id="puzzle-progress" class="puzzle-progress">0 / 9 piezas</span>
+          <button id="puzzle-hint" class="btn-small" type="button" aria-pressed="false">Ver pista</button>
+          <button id="puzzle-shuffle" class="btn-small" type="button">Mezclar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         REGALO 2: MUÉRDAGO + DOS GATITOS ABRAZÁNDOSE
+         ============================================================ -->
+    <section id="regalo-2" class="page page--gift" aria-label="Regalo 2: muérdago y gatitos">
+      <div class="gift-card gift-card--cats">
+        <button class="btn-back" type="button" data-back>← volver al árbol</button>
+        <p class="gift-page-kicker">Segundo obsequio</p>
+        <h2>Bajo el muérdago 🐈‍⬛🐈</h2>
+
+        <div class="cats-scene">
+          <svg class="mistletoe" viewBox="0 0 260 150" aria-hidden="true">
+            <path d="M130 0 Q134 30 130 58" fill="none" stroke="#6e4b32" stroke-width="4" />
+            <path d="M130 56 Q104 66 88 98 M130 56 Q156 66 172 98 M130 60 Q130 92 130 122 M130 62 Q110 92 106 126 M130 62 Q150 92 154 126"
+                  fill="none" stroke="#2f7a4d" stroke-width="3" stroke-linecap="round" />
+            <g fill="#3d9a5f">
+              <ellipse cx="94" cy="82" rx="15" ry="8" transform="rotate(-30 94 82)" />
+              <ellipse cx="78" cy="102" rx="15" ry="8" transform="rotate(-10 78 102)" />
+              <ellipse cx="110" cy="112" rx="15" ry="8" transform="rotate(25 110 112)" />
+              <ellipse cx="166" cy="82" rx="15" ry="8" transform="rotate(30 166 82)" />
+              <ellipse cx="182" cy="102" rx="15" ry="8" transform="rotate(10 182 102)" />
+              <ellipse cx="150" cy="112" rx="15" ry="8" transform="rotate(-25 150 112)" />
+              <ellipse cx="130" cy="98" rx="14" ry="8" transform="rotate(90 130 98)" />
+              <ellipse cx="130" cy="128" rx="13" ry="8" transform="rotate(90 130 128)" />
+            </g>
+            <g fill="#fff4d6">
+              <circle cx="108" cy="86" r="6" /><circle cx="152" cy="86" r="6" />
+              <circle cx="126" cy="112" r="6" /><circle cx="96" cy="118" r="5" />
+              <circle cx="164" cy="118" r="5" /><circle cx="130" cy="86" r="5" />
+            </g>
+            <circle cx="130" cy="58" r="7" fill="#d84b6a" />
+            <path d="M130 58 Q116 76 108 90 M130 58 Q144 76 152 90" fill="none" stroke="#c93f5e" stroke-width="2" />
+          </svg>
+
+          <div id="cats-stage" class="cats-stage">
+            <div class="cat-float cat-float--left">
+              <!-- Gatito crema -->
+              <svg class="cat cat--left" viewBox="0 0 220 230" role="img" aria-label="Gatito crema abrazando">
+                <path class="cat-tail" d="M42 190 Q8 180 18 145 Q24 128 40 134" fill="none" stroke="#f2c79a" stroke-width="16" stroke-linecap="round" />
+                <ellipse cx="95" cy="178" rx="56" ry="46" fill="#f6d3ab" />
+                <path d="M55 84 L60 42 L92 66 Z M135 84 L130 42 L98 66 Z" fill="#f6d3ab" />
+                <polygon points="62,52 66,74 82,68" fill="#e8a6ad" />
+                <polygon points="128,52 124,74 108,68" fill="#e8a6ad" />
+                <circle cx="95" cy="96" r="48" fill="#fbe2c4" />
+                <path class="cat-eyes" d="M72 96 Q80 86 88 96 M102 96 Q110 86 118 96" fill="none" stroke="#5d4137" stroke-width="3.5" stroke-linecap="round" />
+                <ellipse cx="67" cy="109" rx="9" ry="5" fill="#f2a6b3" opacity="0.7" />
+                <ellipse cx="123" cy="109" rx="9" ry="5" fill="#f2a6b3" opacity="0.7" />
+                <path d="M95 104 L90 111 L100 111 Z" fill="#d97d8c" />
+                <path d="M95 112 Q89 119 83 114 M95 112 Q101 119 107 114" fill="none" stroke="#5d4137" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M52 102 L82 106 M52 110 L82 110 M138 102 L108 106 M138 110 L108 110" stroke="#c99b73" stroke-width="1.6" stroke-linecap="round" />
+                <path class="cat-paw" d="M132 166 Q160 154 178 138" fill="none" stroke="#f6d3ab" stroke-width="20" stroke-linecap="round" />
+                <circle class="cat-paw-tip" cx="178" cy="138" r="12" fill="#fbe2c4" />
+              </svg>
+            </div>
+
+            <div class="cat-float cat-float--right">
+              <!-- Gatito gris -->
+              <svg class="cat cat--right" viewBox="0 0 220 230" role="img" aria-label="Gatito gris abrazando">
+                <path class="cat-tail" d="M178 190 Q212 180 202 145 Q196 128 180 134" fill="none" stroke="#a9b2c2" stroke-width="16" stroke-linecap="round" />
+                <ellipse cx="125" cy="178" rx="56" ry="46" fill="#b8c0cf" />
+                <path d="M85 84 L90 42 L122 66 Z M165 84 L160 42 L128 66 Z" fill="#b8c0cf" />
+                <polygon points="95,52 99,74 115,68" fill="#e8a6ad" />
+                <polygon points="155,52 151,74 135,68" fill="#e8a6ad" />
+                <circle cx="125" cy="96" r="48" fill="#cfd6e2" />
+                <path class="cat-eyes" d="M102 96 Q110 86 118 96 M132 96 Q140 86 148 96" fill="none" stroke="#4a4d5c" stroke-width="3.5" stroke-linecap="round" />
+                <ellipse cx="97" cy="109" rx="9" ry="5" fill="#f2a6b3" opacity="0.7" />
+                <ellipse cx="153" cy="109" rx="9" ry="5" fill="#f2a6b3" opacity="0.7" />
+                <path d="M125 104 L120 111 L130 111 Z" fill="#d97d8c" />
+                <path d="M125 112 Q119 119 113 114 M125 112 Q131 119 137 114" fill="none" stroke="#4a4d5c" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M82 102 L112 106 M82 110 L112 110 M168 102 L138 106 M168 110 L138 110" stroke="#8d97aa" stroke-width="1.6" stroke-linecap="round" />
+                <path class="cat-paw" d="M88 166 Q60 154 42 138" fill="none" stroke="#b8c0cf" stroke-width="20" stroke-linecap="round" />
+                <circle class="cat-paw-tip" cx="42" cy="138" r="12" fill="#cfd6e2" />
+              </svg>
+            </div>
+
+            <div class="hug-hearts" aria-hidden="true">
+              <span>💗</span><span>💕</span><span>💖</span><span>💗</span><span>✨</span>
+            </div>
+            <p id="hug-message" class="hug-message">Te extraño 💗</p>
+          </div>
+        </div>
+
+        <button id="hug-btn" class="btn-back btn-hug" type="button">Abrazar de nuevo 🤍</button>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         REGALO 3: CARTA (texto pendiente de enviar)
+         ============================================================ -->
+    <section id="regalo-3" class="page page--gift" aria-label="Regalo 3: carta">
+      <div class="gift-card">
+        <button class="btn-back" type="button" data-back>← volver al árbol</button>
+        <p class="gift-page-kicker">Tercer obsequio</p>
+        <h2>Una carta para ti 💌</h2>
+
+        <div class="letter-stage">
+          <button id="envelope" class="envelope" type="button" aria-label="Abrir la carta">
+            <span class="envelope-flap"></span>
+            <span class="envelope-front">
+              <span class="wax-seal">♥</span>
+              <span class="envelope-to">Para ti</span>
+            </span>
+          </button>
+
+          <article id="letter" class="letter" hidden>
+            <div class="letter-paper">
+              <p class="letter-greeting">Mi gordo:</p>
+              <p>Este año a pasado muchas cosas buenas y malas, un año de tristeza y alegría, las navidades siempre fueron especiales para mi, el hecho de sentanos todos juntos en la mesa, compartir y hacer bromas extraño eso y lo recuerdo con amor porque eso era lo mejor de mi navidades.</p>
+              <p>Pero aunque ahora mismo no separa un mar demasiado vasto, otra cultura. Quiero que sepas  que no estás solo esta navidades que a donde sea que nos encontremos siempre estaremos en la mesa del otro, para compartir, bromear y reír. La navida es mágica, nos enseña a valorar y a compartir. Te extraño mucho pero proto estaremos lado a lado en la mesa...</p>
+              <p class="letter-sign">te quiero mi gordito 💕 feliz navidad 🎁🎄</p>
+            </div>
+            <button id="close-letter" class="btn-small" type="button">Cerrar carta</button>
+          </article>
+        </div>
+        <p id="letter-hint" class="gift-sub">Toca el sobre para abrirlo</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

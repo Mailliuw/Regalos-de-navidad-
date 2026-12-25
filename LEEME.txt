@@ -1,0 +1,34 @@
+FELIZ NAVIDAD — instrucciones rápidas
+=====================================
+
+Abre "index.html" con doble clic en cualquier navegador (no necesita servidor ni internet).
+
+Archivos:
+- index.html : estructura de las pantallas (portada, árbol y 3 regalos)
+- styles.css : diseño, colores, regalos y animaciones
+- script.js  : nieve, transiciones, enchufe arrastrable, luces y música navideña
+               (la música se genera con Web Audio: "Noche de Paz" con timbre de
+               campanitas, sin archivos de audio externos)
+- imagenes/  : imágenes de referencia y fotos de los regalos
+
+Flujo:
+1. Portada rosa con "Feliz Navidad" y el botón "Presione aquí" -> transición con
+   nieve y música navideña.
+2. Árbol apagado: arrastra el enchufe al tomacorriente (también puedes hacer clic
+   en el enchufe o en el tomacorriente, o pulsar Enter/Espacio) -> se encienden
+   las luces y se desbloquean los 3 regalos.
+3. Toca el tomacorriente (o el enchufe) para APAGAR y volver a ENCENDER el árbol
+   las veces que quieras. Arrastrar el enchufe lejos del tomacorriente también
+   lo desenchufa y apaga el árbol.
+4. Cada regalo lleva a su propia pantalla interactiva.
+
+Regalos:
+- Regalo 1: rompecabezas 3x3 con nuestra foto. Arrastra una pieza sobre otra
+  para intercambiarlas (o toca dos piezas seguidas). Las piezas correctas se
+  fijan solas. Incluye "Ver pista" y "Mezclar".
+  La foto se cambia en la constante PUZZLE_PHOTO al inicio de script.js.
+- Regalo 2: muérdago y dos gatitos que se abrazan con el mensaje "Te extraño".
+  El abrazo se repite al entrar o con el botón "Abrazar de nuevo".
+- Regalo 3: sobre interactivo que se abre para leer la carta.
+  Para poner el texto definitivo, edita el bloque marcado en index.html:
+  "TEXTO DE LA CARTA".
